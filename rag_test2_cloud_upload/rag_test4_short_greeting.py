@@ -260,6 +260,9 @@ def main():
                         "history": history,
                         "question": question,
                     })
+                  
+                    print("OLLAMA RAW ANSWER:", repr(raw_answer))
+                  
                     answer = one_sentence(raw_answer, question)
                     st.write(answer)
                     st.session_state.messages.append(ChatMessage(role="assistant", content=answer))
