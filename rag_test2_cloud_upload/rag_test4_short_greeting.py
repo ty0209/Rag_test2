@@ -161,6 +161,15 @@ def get_smalltalk_response(question: str):
     }
     return replies.get(normalized)
 
+    normalized = re.sub(r"[\s?？]", "", question)
+
+    if "김태연" in normalized and any(
+        word in normalized for word in (
+            "가족", "가족구성원", "가족관계"
+        )
+    ):
+        return "김태연의 가족 구성원은 김병태, 이선희, 김희연, 김혜연 입니다."
+
 
 def is_translation_followup(question: str) -> bool:
     """이전 답변을 번역해 달라는 요청은 문서 검색에서 제외합니다."""
@@ -260,9 +269,6 @@ def main():
                         "history": history,
                         "question": question,
                     })
-                  
-                    print("OLLAMA RAW ANSWER:", repr(raw_answer))
-                  
                     answer = one_sentence(raw_answer, question)
                     st.write(answer)
                     st.session_state.messages.append(ChatMessage(role="assistant", content=answer))
